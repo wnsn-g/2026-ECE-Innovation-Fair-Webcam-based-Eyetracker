@@ -1,0 +1,39 @@
+__pycache__/
+*.pyc
+
+# Claude Code 개인 로컬 설정 (팀/저장소 공유 대상 아님)
+.claude/settings.local.json
+
+# 실제 API 키가 들어있는 파일 - 절대 커밋하지 않음
+.env
+
+# 사용자별로 누적되는 로컬 데이터 (기기/사용자마다 다시 생성됨) - core/accuracy_log.py와
+# scripts/vertical_feature_probe.py가 전부 이 폴더 밑에 쓴다.
+gaze_model.pkl
+calibration_data.json
+logs/
+
+# 수동으로 남겨둔 과거 실험 스냅샷 (코드가 참조하지 않는 비교용 원본, 공유 대상 아님)
+archive/
+calibration_data_*.csv
+vertical_feature_probe_*.csv
+
+# 진단 세션 결과는 예외적으로 공유 대상 - core/diagnostics.py가 여기에 쓰고,
+# scripts/collect_diagnostics.py가 logs/의 로그들까지 여기로 모아준다.
+!diagnostics/
+!diagnostics/*.csv
+!diagnostics/.gitkeep
+
+# 첫 실행 시 자동 다운로드되는 모델 파일 (3.7MB, core/gaze_model.py의 _ensure_face_model)
+face_landmarker.task
+# 첫 실행 시 자동 다운로드되는 Sherpa-onnx 한국어 음성인식 모델 (~160MB, core/voice_recognition.py의 _ensure_sherpa_model)
+models/icefall-asr-ko-streaming-zipformer-174m/
+
+# 앱 실행/디버그 로그 (백그라운드 실행 시 생성되는 임시 파일)
+run_log*.txt
+run_test_log*.txt
+*.log
+
+# 사용자가 넣는 개인 PDF - 저장소에 포함할 필요 없음
+documents/*
+!documents/.gitkeep

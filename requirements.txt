@@ -1,0 +1,28 @@
+opencv-python
+mediapipe
+numpy
+scikit-learn
+matplotlib
+PyQt5
+PyMuPDF
+requests
+beautifulsoup4
+python-dotenv
+SpeechRecognition
+# pyaudio는 파이썬 3.14용 휠이 없어서(소스 빌드에 MSVC 필요) 안 깔려도 된다 -
+# 없으면 core.voice_recognition이 sounddevice로 마이크를 연다.
+pyaudio; python_version < '3.14'
+sounddevice
+yt-dlp
+curl_cffi
+google-genai
+readability-lxml
+sherpa-onnx
+
+# 이미지 기반 보조 시선 신호(core/eye_image_model.py, FocusCam 스타일 PyTorch CNN
+# 블렌드)를 기본으로 켠다 - torch가 없어도 기존 랜드마크 전용 동작으로 조용히
+# 열화하긴 하지만, 실측(leave-one-round-out)으로 이길 때만 채택되는 1순위 보조
+# 신호라 기본 설치에 포함한다. mediapipe/sherpa-onnx 때문에 파이썬 3.14로 고정돼
+# 있는데, PyTorch 2.14.0부터 cp314 Windows 휠이 있어 문제없이 설치된다
+# (TensorFlow는 아직 cp314 휠이 없어서 못 쓴다).
+torch
